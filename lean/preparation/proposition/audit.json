@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least period is one. Its least allowed order is two, since the inequality between them is strict.",
+      "clause": "parameters",
+      "conclusion": "The signed recurrence is demanded for all admitted real tables and sequences satisfying the original recurrence.",
+      "definitions": "Finite row indices run from zero to one below the period. Finite columns include lag zero and all positive lags through the order.",
+      "dependencies": "The target uses the natural numbers for sizes and indices and the real numbers for the data.",
+      "hypotheses": "The size bounds are those in Conjecture One. Example Four supplies the convention that each entry at lag zero is one.",
+      "nonvacuity": "Every admitted pair of sizes admits a real table with all lag-zero entries equal to one.",
+      "quantifiers": "The target quantifies over every positive period, strictly larger order, real coefficient table and real sequence.",
+      "scope_and_credit": "The bounds and claim are due to Güday and Sahin. Their Equation One credits Panario and coauthors for the sequence definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first constrained index the maximum lag reaches index zero. All subsequent predecessor indices are also defined.",
+      "clause": "source-recurrence",
+      "conclusion": "The original sequence term is the sum of the products of the selected row entries with the corresponding predecessors.",
+      "definitions": "The current index modulo the period selects the row. The successor of each finite summation index supplies exactly one positive lag.",
+      "dependencies": "Positivity of the period makes the row index valid. The source recurrence uses Mathlib finite summation.",
+      "hypotheses": "Equation One starts at the order and uses arbitrary real initial values, with no equation imposed at earlier indices.",
+      "nonvacuity": "For any real initial terms, the recurrence determines each later value from previously determined values.",
+      "quantifiers": "Each allowed table leaves the first terms arbitrary and constrains every index at or after the order by the recurrence.",
+      "scope_and_credit": "This is the periodic recurrence on page two of the journal article, where the authors cite Panario and coauthors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is attained by the all-zero vector. The largest possible total is the order times the period.",
+      "clause": "lag-tuples",
+      "conclusion": "Each admissible vector contributes once to the sum at the unique degree given by its total lag.",
+      "definitions": "Finite lag indices run from zero through the order. The filter compares their sum with the coefficient degree.",
+      "dependencies": "The lag vector uses finite function enumeration and the filter uses the natural sum of coordinate values.",
+      "hypotheses": "The period determines the tuple length. Admissibility imposes both the degree equality and the residue restrictions.",
+      "nonvacuity": "The all-zero and all-maximal vectors both pass the residue comparisons and witness the endpoint degrees.",
+      "quantifiers": "The coefficient sum ranges over ordered vectors with one lag for each of the finite rows.",
+      "scope_and_credit": "The ordered tuples and their bounds and sum are in the coefficient display of the original conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For period one the family of later-row tests is empty. For larger periods the row offsets are nonzero residues.",
+      "clause": "residue-exclusions",
+      "conclusion": "The filter implements the stated incongruence for each later component of an admissible tuple.",
+      "definitions": "The filter compares the remainder of each later lag with the remainder of the first lag plus the row index.",
+      "dependencies": "Lean row zero is the first tuple component. Comparing remainders implements congruence modulo a positive integer.",
+      "hypotheses": "The period is positive and the row index in each comparison is strictly between zero and the period.",
+      "nonvacuity": "A constant tuple passes all tests because adding a positive row offset below the period changes the residue.",
+      "quantifiers": "Every row after row zero is tested. The first component has exactly one residue, so the conditional comparisons for all paper residues reduce to this family.",
+      "scope_and_credit": "These exclusions appear directly under the coefficient formula in Güday and Sahin’s conjecture on page sixteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unique tuple of degree zero can be assigned the positive sign to recover the normalization in Example Five.",
+      "clause": "signed-coefficients",
+      "conclusion": "The coefficient helper gives the prescribed signed sum at every degree used by the new recurrence.",
+      "definitions": "The summand is the Boolean sign times one real table entry per row, multiplied over those rows.",
+      "dependencies": "This uses the real coefficient table, the admissibility filter, the finite product and the Boolean sign definition.",
+      "hypotheses": "A tuple contributes only at its own total degree and only after passing the residue restrictions.",
+      "nonvacuity": "Every tuple admits a sign. The mathematical condition is the equality of the resulting recurrence at all required indices.",
+      "quantifiers": "Each lag tuple can receive either sign independently. The same function determines all required coefficients.",
+      "scope_and_credit": "The signed sum belongs to Conjecture One. The article also poses a separate ordered-partition counting conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first required index the largest lag reaches index zero. Only positive degrees occur on the right side.",
+      "clause": "uniform-signed-recurrence",
+      "conclusion": "The affirmative statement requires one choice of signs to give the displayed equality at every index in range.",
+      "definitions": "Each positive lag is a multiple of the period and uses the coefficient with precisely that degree.",
+      "dependencies": "The claim combines the coefficient and recurrence helpers with the existential and universal quantifiers of the frozen target.",
+      "hypotheses": "The original recurrence and the lag-zero convention are premises. The new equality begins when its largest displayed lag is defined.",
+      "nonvacuity": "The range contains infinitely many indices, and all of them must use the same assignment of signs.",
+      "quantifiers": "The existential quantifier over signs comes before the universal quantifier over indices, for each fixed admissible table and sequence.",
+      "scope_and_credit": "Güday and Sahin pose the full claim. The largest lag gives the explicit start, and the fixed Trureturing result covers every finite start.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6bc05ee1eb3df12b76b55f8e86e90260d831df0454e862876d0962a9c52b4462",
+  "repository": "lean4human/L4H-20261211-212311-2C67-GudaySahinSignedPeriodicRecurrence",
+  "reviewer_operation": "site-review-lIkYonDd1TjjYB7d-RWKfVsay5ni6g2Okq9NDkBUDsE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the full published Conjecture One on page sixteen with Equation One on page two and the lag-zero convention in Example Four on page eleven. All real data, parameter bounds, free initial terms, recurrence constraints, ordered tuples, signed products, degrees and residue exclusions correspond to the frozen target. The conclusion uses one sign function before the indices and starts when the largest lag is defined. The journal authors pose the full claim, and the fixed Trureturing result refutes the equivalent formalization.",
+  "source_digest": "4ce1cc7236054f3847d3bf86aaf30def5066fa21ed481b5457ea2ae740dc211b",
+  "target_id": "proposition"
+}

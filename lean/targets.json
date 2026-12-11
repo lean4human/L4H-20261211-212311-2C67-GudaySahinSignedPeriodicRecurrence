@@ -24,6 +24,30 @@
           "value": "猜想询问能否按原周期系数行构造每个剩余类上的常系数递推，其中系数由满足指定总滞后与同余排除条件的乘积带符号求和得到。"
         }
       },
+      "review": {
+        "boundary_cases": "The largest predecessor lag reaches zero at the first required index of each recurrence. Period one has an empty family of residue comparisons.",
+        "correspondence": {
+          "conclusion": "A single assignment of signs to the admissible tuples must give the specified recurrence at every index at or above the product of the order and period.",
+          "correspondence": "The zero-based row index and its successor tuple coordinate specify the same factor. The coefficient sum enumerates every admissible tuple once. The new recurrence uses each coefficient at the matching positive lag.",
+          "definitions": "Equation One supplies the original sequence. Example Four supplies the lag-zero convention. Finite ordered lag vectors implement the bounded tuples, total degrees, residue exclusions and row products of the conjecture.",
+          "hypotheses": "The period is positive and strictly below the order, the table and initial terms are real, and the lag-zero entries are one. The original recurrence begins at the order.",
+          "reviewer": "site-review-lIkYonDd1TjjYB7d-RWKfVsay5ni6g2Okq9NDkBUDsE",
+          "scope": "The target covers the full conjecture for every allowed order and period. The starting index is the natural bound imposed by the largest displayed lag, and the fixed disproof covers all finite starting indices.",
+          "source_statement": "Conjecture One on page sixteen of the journal article by Güday and Sahin prescribes a signed coefficient rule for a new recurrence for the conditional sequence defined in Equation One."
+        },
+        "dependencies": "The frozen proposition imports Mathlib and defines the operations in Target. The separate proof submission cites the pinned Trureturing refutation.",
+        "domains": "Sizes, lags and indices are natural numbers, with a positive period and larger order. Coefficients and sequence values are real.",
+        "evidence": {
+          "audit_sha256": "4e480bf368195dfb2d80d5a6d3f00c650e63e802079f4b409b0bf63d45baac7e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6bc05ee1eb3df12b76b55f8e86e90260d831df0454e862876d0962a9c52b4462"
+        },
+        "nonvacuity": "A real sequence exists for any normalized real table and arbitrary real initial terms by forward recursion. The equality governs infinitely many indices for each pair of sizes.",
+        "preparer": "site-publication-1d99afdba9aa995a4fcd1cafeb506721ad5d300e",
+        "reviewer": "site-review-lIkYonDd1TjjYB7d-RWKfVsay5ni6g2Okq9NDkBUDsE",
+        "source_sha256": "4ce1cc7236054f3847d3bf86aaf30def5066fa21ed481b5457ea2ae740dc211b",
+        "target_digest": "09df4c0b207e48b5dcf3e670fb958431c1efc7ee48ef5ab1ec9ecf7526d53cdc"
+      },
       "source": {
         "authors": [
           "Emre Güday",
@@ -35,7 +59,7 @@
         "revision": "1d99afdba9aa995a4fcd1cafeb506721ad5d300e",
         "sha256": "4ce1cc7236054f3847d3bf86aaf30def5066fa21ed481b5457ea2ae740dc211b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "09df4c0b207e48b5dcf3e670fb958431c1efc7ee48ef5ab1ec9ecf7526d53cdc"
     }
   }

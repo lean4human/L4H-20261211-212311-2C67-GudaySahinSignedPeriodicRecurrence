@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $r,m$ be integers with $0<r<m$. Take arbitrary real coefficients $a_{i,j}$ for $0\\le i<r$ and $1\\le j\\le m$, and set $a_{i,0}=1$ for every row $i$.",
+      "id": "parameters",
+      "lean_fragment": "  ∀ (r m : ℕ) (hr : 0 < r), r < m →\n    ∀ (a : Fin r → Fin (m + 1) → ℝ) (q : ℕ → ℝ),\n      (∀ i, a i 0 = 1) → gudaySahinSourceRecurrence hr a q →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take arbitrary real initial values $q_0,\\ldots,q_{m-1}$ and define the real sequence $(q_n)_{n\\ge0}$ by\n$$\nq_n=\\sum_{j=1}^{m} a_{n\\bmod r,j}\\,q_{n-j}\\qquad(n\\ge m).\n$$",
+      "id": "source-recurrence",
+      "lean_fragment": "private def gudaySahinSourceRecurrence {R : Type*} [Semiring R] {r m : ℕ} (hr : 0 < r)\n    (a : Fin r → Fin (m + 1) → R) (q : ℕ → R) : Prop :=\n  ∀ n : ℕ, m ≤ n → q n = ∑ j : Fin m, a (gudaySahinRowIndex hr n) j.succ * q (n - j.succ.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where the sum ranges over integer tuples with $0\\le d_k\\le m$ for every $1\\le k\\le r$, $\\sum_{k=1}^{r}d_k=d$",
+      "id": "lag-tuples",
+      "lean_fragment": "private def gudaySahinAdmissible (r m : ℕ) (hr : 0 < r) (degree : ℕ) :\n    Finset (GudaySahinLagVector r m) :=\n  Finset.univ.filter fun lags =>\n    (∑ i, (lags i).val) = degree ∧\n      ∀ i : Fin r, i.val ≠ 0 → (lags i).val % r ≠ ((lags ⟨0, hr⟩).val + i.val) % r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nd_{i+1}\\not\\equiv d_1+i\\pmod r\\qquad(1\\le i<r).\n$$",
+      "id": "residue-exclusions",
+      "lean_fragment": "      ∀ i : Fin r, i.val ≠ 0 → (lags i).val % r ≠ ((lags ⟨0, hr⟩).val + i.val) % r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $d\\in\\{0,r,2r,\\ldots,mr\\}$, the coefficient is the prescribed signed sum\n$$\nA_d=\\sum_{\\boldsymbol d}\\varepsilon_{\\boldsymbol d}\\prod_{i=0}^{r-1}a_{i,d_{i+1}},\n$$",
+      "id": "signed-coefficients",
+      "lean_fragment": "private def gudaySahinLagProduct {R : Type*} [CommMonoid R] {r m : ℕ}\n    (a : Fin r → Fin (m + 1) → R) (lags : GudaySahinLagVector r m) : R :=\n  ∏ i, a i (lags i)\n\nprivate def gudaySahinSign {R : Type*} [Ring R] (negative : Bool) : R :=\n  if negative then -1 else 1\n\n/-- Each vector has a unique total lag, so one Boolean per vector allows independent\nchoices of either sign in every coefficient, including degree zero. -/\nprivate def gudaySahinCoefficient {R : Type*} [CommRing R] {r m : ℕ} (hr : 0 < r)\n    (a : Fin r → Fin (m + 1) → R) (negative : GudaySahinLagVector r m → Bool) (degree : ℕ) : R :=\n  ∑ lags ∈ gudaySahinAdmissible r m hr degree, gudaySahinSign (negative lags) * gudaySahinLagProduct a lags",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Can one choose signs $\\varepsilon_{\\boldsymbol d}\\in\\{-1,1\\}$ independently for the lag tuples $\\boldsymbol d=(d_1,\\ldots,d_r)$, and use a single choice for all sequence indices, so that the following recurrence holds?\n$$\nq_n=\\sum_{j=1}^{m} A_{jr}\\,q_{n-jr}\\qquad(n\\ge mr).\n$$",
+      "id": "uniform-signed-recurrence",
+      "lean_fragment": "private def gudaySahinSignedRecurrenceAt {R : Type*} [CommRing R] {r m : ℕ} (hr : 0 < r)\n    (a : Fin r → Fin (m + 1) → R) (q : ℕ → R)\n    (negative : GudaySahinLagVector r m → Bool) (n : ℕ) : Prop :=\n  q n = ∑ j : Fin m, gudaySahinCoefficient hr a negative (j.succ.val * r) * q (n - j.succ.val * r)\n\n/-- Conjecture 1 over the reals, with the signed recurrence required for every index at least `m * r`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (r m : ℕ) (hr : 0 < r), r < m →\n    ∀ (a : Fin r → Fin (m + 1) → ℝ) (q : ℕ → ℝ),\n      (∀ i, a i 0 = 1) → gudaySahinSourceRecurrence hr a q →\n      ∃ negative : GudaySahinLagVector r m → Bool,\n        ∀ n : ℕ, m * r ≤ n → gudaySahinSignedRecurrenceAt hr a q negative n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1d99afdba9aa995a4fcd1cafeb506721ad5d300e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the full real conjecture and makes the starting index explicit at the product of the order and period. It uses one assignment of signs for the entire range of indices.",
+      "credit": "Emre Güday and Murat Sahin posed Conjecture One in their journal article on general conditional sequences. The sequence definition there credits Panario and coauthors. Trureturing later formalized a complete refutation with fixed data of period four and order five.",
+      "motivation": "A constant coefficient recurrence shared by all residue classes would simplify the study of periodically varying recurrences. The conjecture proposes computing its coefficients directly from signed products of entries from the original rows.",
+      "statement": "Can one choose signs $\\varepsilon_{\\boldsymbol d}\\in\\{-1,1\\}$ independently for the lag tuples $\\boldsymbol d=(d_1,\\ldots,d_r)$, and use a single choice for all sequence indices, so that the following recurrence holds?\n$$\nq_n=\\sum_{j=1}^{m} A_{jr}\\,q_{n-jr}\\qquad(n\\ge mr).\n$$\nFor each $d\\in\\{0,r,2r,\\ldots,mr\\}$, the coefficient is the prescribed signed sum\n$$\nA_d=\\sum_{\\boldsymbol d}\\varepsilon_{\\boldsymbol d}\\prod_{i=0}^{r-1}a_{i,d_{i+1}},\n$$\nwhere the sum ranges over integer tuples with $0\\le d_k\\le m$ for every $1\\le k\\le r$, $\\sum_{k=1}^{r}d_k=d$, and\n$$\nd_{i+1}\\not\\equiv d_1+i\\pmod r\\qquad(1\\le i<r).\n$$",
+      "title": "Güday–Sahin Conjecture 1 on the signed formula for linear recurrences with periodic coefficients"
+    },
+    "zh": {
+      "contribution": "Lean 目标刻画完整的实数猜想，明确从阶数与周期的乘积开始要求新递推成立，并对该范围内的全部指标使用同一组符号。",
+      "credit": "Emre Güday 和 Murat Sahin 在广义条件序列的期刊论文中提出猜想一。该文的序列定义引自 Panario 等人的工作。Trureturing 随后用固定的周期四、阶数五数据形式化了完整否证。",
+      "motivation": "若能从原来的周期系数行直接求得各剩余类共用的常系数递推，就能简化对广义条件序列的研究。猜想提出给合条件的滞后元组选择符号，并对相应的乘积带符号求和。",
+      "statement": "能否对每个滞后元组 $\\boldsymbol d=(d_1,\\ldots,d_r)$ 独立选择符号 $\\varepsilon_{\\boldsymbol d}\\in\\{-1,1\\}$，使同一组符号给出的下列递推对所有指标成立？\n$$\nq_n=\\sum_{j=1}^{m} A_{jr}\\,q_{n-jr}\\qquad(n\\ge mr).\n$$\n对每个 $d\\in\\{0,r,2r,\\ldots,mr\\}$，系数由指定的带符号和给出：\n$$\nA_d=\\sum_{\\boldsymbol d}\\varepsilon_{\\boldsymbol d}\\prod_{i=0}^{r-1}a_{i,d_{i+1}},\n$$\n其中求和遍及满足以下条件的整数元组。对所有 $1\\le k\\le r$，有 $0\\le d_k\\le m$，并且 $\\sum_{k=1}^{r}d_k=d$，同时\n$$\nd_{i+1}\\not\\equiv d_1+i\\pmod r\\qquad(1\\le i<r).\n$$",
+      "title": "Güday–Sahin 猜想一（周期系数线性递推的带符号系数）"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-212311-2C67-GudaySahinSignedPeriodicRecurrence",
+  "review_scope": {
+    "boundary_cases": "The largest predecessor lag reaches zero at the first required index of each recurrence. Period one has an empty family of residue comparisons.",
+    "correspondence": {
+      "conclusion": "A single assignment of signs to the admissible tuples must give the specified recurrence at every index at or above the product of the order and period.",
+      "correspondence": "The zero-based row index and its successor tuple coordinate specify the same factor. The coefficient sum enumerates every admissible tuple once. The new recurrence uses each coefficient at the matching positive lag.",
+      "definitions": "Equation One supplies the original sequence. Example Four supplies the lag-zero convention. Finite ordered lag vectors implement the bounded tuples, total degrees, residue exclusions and row products of the conjecture.",
+      "hypotheses": "The period is positive and strictly below the order, the table and initial terms are real, and the lag-zero entries are one. The original recurrence begins at the order.",
+      "reviewer": "site-review-lIkYonDd1TjjYB7d-RWKfVsay5ni6g2Okq9NDkBUDsE",
+      "scope": "The target covers the full conjecture for every allowed order and period. The starting index is the natural bound imposed by the largest displayed lag, and the fixed disproof covers all finite starting indices.",
+      "source_statement": "Conjecture One on page sixteen of the journal article by Güday and Sahin prescribes a signed coefficient rule for a new recurrence for the conditional sequence defined in Equation One."
+    },
+    "dependencies": "The frozen proposition imports Mathlib and defines the operations in Target. The separate proof submission cites the pinned Trureturing refutation.",
+    "domains": "Sizes, lags and indices are natural numbers, with a positive period and larger order. Coefficients and sequence values are real.",
+    "nonvacuity": "A real sequence exists for any normalized real table and arbitrary real initial terms by forward recursion. The equality governs infinitely many indices for each pair of sizes.",
+    "preparer": "site-publication-1d99afdba9aa995a4fcd1cafeb506721ad5d300e",
+    "reviewer": "site-review-lIkYonDd1TjjYB7d-RWKfVsay5ni6g2Okq9NDkBUDsE",
+    "source_sha256": "4ce1cc7236054f3847d3bf86aaf30def5066fa21ed481b5457ea2ae740dc211b",
+    "target_digest": "09df4c0b207e48b5dcf3e670fb958431c1efc7ee48ef5ab1ec9ecf7526d53cdc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Emre Güday",
+      "Murat Sahin"
+    ],
+    "locator": "Page sixteen, Conjecture One. Page two, Equation One, defines the original sequence. Page eleven, Example Four, gives the lag-zero convention.",
+    "path": "README.md",
+    "prior_credit": "Emre Güday and Murat Sahin posed the conjecture in the journal article. Trureturing later gave a complete Lean refutation. Its witness has period four and order five, with initial terms two, one, two, two and two. Number the rows from zero. Each lag-zero entry is one. Every positive-lag entry is two except the entries at row one and lags three and four, which are three and five, and the entry at row three and lag one, which is seven.\n\nThe initial terms start the induction that the sequence is odd exactly at indices with remainder one modulo four. Rows zero and two have only even positive-lag entries. In row one, only the lag-four term can be odd, since the lag-three predecessor has remainder two. In row three, the lag-one predecessor also has remainder two, so its product is even.\n\nAn odd product must use lag zero in rows zero and two, one of lags zero, three and four in row one, and one of lags zero and one in row three. Among the positive multiples of four, the only admissible odd products have total lag four. Their lag tuples in row order are zero, three, zero, one and zero, four, zero, zero. Both signs reduce to one modulo two, so every coefficient used on the right-hand side is even. At arbitrarily large indices with remainder one, the equality would equate an odd term with an even sum. The integer embedding into the reals preserves the recurrence expressions and is injective, so the same data refute the real conjecture.",
+    "revision": "1d99afdba9aa995a4fcd1cafeb506721ad5d300e",
+    "sha256": "4ce1cc7236054f3847d3bf86aaf30def5066fa21ed481b5457ea2ae740dc211b"
+  },
+  "source_digest": "4ce1cc7236054f3847d3bf86aaf30def5066fa21ed481b5457ea2ae740dc211b",
+  "sources": {
+    "README.md": {
+      "sha256": "4ce1cc7236054f3847d3bf86aaf30def5066fa21ed481b5457ea2ae740dc211b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate abbrev GudaySahinLagVector (r m : ℕ) := Fin r → Fin (m + 1)\n\nprivate def gudaySahinRowIndex {r : ℕ} (hr : 0 < r) (n : ℕ) : Fin r :=\n  ⟨n % r, Nat.mod_lt n hr⟩\n\n/-- Row indices start at zero, so `lags 0` is the paper's first component. -/\nprivate def gudaySahinAdmissible (r m : ℕ) (hr : 0 < r) (degree : ℕ) :\n    Finset (GudaySahinLagVector r m) :=\n  Finset.univ.filter fun lags =>\n    (∑ i, (lags i).val) = degree ∧\n      ∀ i : Fin r, i.val ≠ 0 → (lags i).val % r ≠ ((lags ⟨0, hr⟩).val + i.val) % r\n\nprivate def gudaySahinLagProduct {R : Type*} [CommMonoid R] {r m : ℕ}\n    (a : Fin r → Fin (m + 1) → R) (lags : GudaySahinLagVector r m) : R :=\n  ∏ i, a i (lags i)\n\nprivate def gudaySahinSign {R : Type*} [Ring R] (negative : Bool) : R :=\n  if negative then -1 else 1\n\n/-- Each vector has a unique total lag, so one Boolean per vector allows independent\nchoices of either sign in every coefficient, including degree zero. -/\nprivate def gudaySahinCoefficient {R : Type*} [CommRing R] {r m : ℕ} (hr : 0 < r)\n    (a : Fin r → Fin (m + 1) → R) (negative : GudaySahinLagVector r m → Bool) (degree : ℕ) : R :=\n  ∑ lags ∈ gudaySahinAdmissible r m hr degree, gudaySahinSign (negative lags) * gudaySahinLagProduct a lags\n\nprivate def gudaySahinSourceRecurrence {R : Type*} [Semiring R] {r m : ℕ} (hr : 0 < r)\n    (a : Fin r → Fin (m + 1) → R) (q : ℕ → R) : Prop :=\n  ∀ n : ℕ, m ≤ n → q n = ∑ j : Fin m, a (gudaySahinRowIndex hr n) j.succ * q (n - j.succ.val)\n\nprivate def gudaySahinSignedRecurrenceAt {R : Type*} [CommRing R] {r m : ℕ} (hr : 0 < r)\n    (a : Fin r → Fin (m + 1) → R) (q : ℕ → R)\n    (negative : GudaySahinLagVector r m → Bool) (n : ℕ) : Prop :=\n  q n = ∑ j : Fin m, gudaySahinCoefficient hr a negative (j.succ.val * r) * q (n - j.succ.val * r)\n\n/-- Conjecture 1 over the reals, with the signed recurrence required for every index at least `m * r`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (r m : ℕ) (hr : 0 < r), r < m →\n    ∀ (a : Fin r → Fin (m + 1) → ℝ) (q : ℕ → ℝ),\n      (∀ i, a i 0 = 1) → gudaySahinSourceRecurrence hr a q →\n      ∃ negative : GudaySahinLagVector r m → Bool,\n        ∀ n : ℕ, m * r ≤ n → gudaySahinSignedRecurrenceAt hr a q negative n\n",
+    "state": "preparing",
+    "target_digest": "09df4c0b207e48b5dcf3e670fb958431c1efc7ee48ef5ab1ec9ecf7526d53cdc"
+  },
+  "target_id": "proposition"
+}

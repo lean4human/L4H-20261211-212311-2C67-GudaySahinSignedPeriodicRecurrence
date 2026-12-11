@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-212311-2C67-GudaySahinSignedPeriodicRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Can one choose signs $\\varepsilon_{\\boldsymbol d}\\in\\{-1,1\\}$ independently for the lag tuples $\\boldsymbol d=(d_1,\\ldots,d_r)$, and use a single choice for all sequence indices, so that the following recurrence holds?\n$$\nq_n=\\sum_{j=1}^{m} A_{jr}\\,q_{n-jr}\\qquad(n\\ge mr).\n$$\nFor each $d\\in\\{0,r,2r,\\ldots,mr\\}$, the coefficient is the prescribed signed sum\n$$\nA_d=\\sum_{\\boldsymbol d}\\varepsilon_{\\boldsymbol d}\\prod_{i=0}^{r-1}a_{i,d_{i+1}},\n$$\nwhere the sum ranges over integer tuples with $0\\le d_k\\le m$ for every $1\\le k\\le r$, $\\sum_{k=1}^{r}d_k=d$, and\n$$\nd_{i+1}\\not\\equiv d_1+i\\pmod r\\qquad(1\\le i<r).\n$$",
+          "title": "Güday–Sahin Conjecture 1 on the signed formula for linear recurrences with periodic coefficients",
+          "value": "The conjecture asks whether the original periodic coefficient rows determine a constant-coefficient recurrence on each residue class by signed products with prescribed total lag and congruence exclusions."
+        },
+        "zh": {
+          "statement": "能否对每个滞后元组 $\\boldsymbol d=(d_1,\\ldots,d_r)$ 独立选择符号 $\\varepsilon_{\\boldsymbol d}\\in\\{-1,1\\}$，使同一组符号给出的下列递推对所有指标成立？\n$$\nq_n=\\sum_{j=1}^{m} A_{jr}\\,q_{n-jr}\\qquad(n\\ge mr).\n$$\n对每个 $d\\in\\{0,r,2r,\\ldots,mr\\}$，系数由指定的带符号和给出：\n$$\nA_d=\\sum_{\\boldsymbol d}\\varepsilon_{\\boldsymbol d}\\prod_{i=0}^{r-1}a_{i,d_{i+1}},\n$$\n其中求和遍及满足以下条件的整数元组。对所有 $1\\le k\\le r$，有 $0\\le d_k\\le m$，并且 $\\sum_{k=1}^{r}d_k=d$，同时\n$$\nd_{i+1}\\not\\equiv d_1+i\\pmod r\\qquad(1\\le i<r).\n$$",
+          "title": "Güday–Sahin 猜想一（周期系数线性递推的带符号系数）",
+          "value": "猜想询问能否按原周期系数行构造每个剩余类上的常系数递推，其中系数由满足指定总滞后与同余排除条件的乘积带符号求和得到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Emre Güday",
+          "Murat Sahin"
+        ],
+        "locator": "Page sixteen, Conjecture One. Page two, Equation One, defines the original sequence. Page eleven, Example Four, gives the lag-zero convention.",
+        "path": "README.md",
+        "prior_credit": "Emre Güday and Murat Sahin posed the conjecture in the journal article. Trureturing later gave a complete Lean refutation. Its witness has period four and order five, with initial terms two, one, two, two and two. Number the rows from zero. Each lag-zero entry is one. Every positive-lag entry is two except the entries at row one and lags three and four, which are three and five, and the entry at row three and lag one, which is seven.\n\nThe initial terms start the induction that the sequence is odd exactly at indices with remainder one modulo four. Rows zero and two have only even positive-lag entries. In row one, only the lag-four term can be odd, since the lag-three predecessor has remainder two. In row three, the lag-one predecessor also has remainder two, so its product is even.\n\nAn odd product must use lag zero in rows zero and two, one of lags zero, three and four in row one, and one of lags zero and one in row three. Among the positive multiples of four, the only admissible odd products have total lag four. Their lag tuples in row order are zero, three, zero, one and zero, four, zero, zero. Both signs reduce to one modulo two, so every coefficient used on the right-hand side is even. At arbitrarily large indices with remainder one, the equality would equate an odd term with an even sum. The integer embedding into the reals preserves the recurrence expressions and is injective, so the same data refute the real conjecture.",
+        "revision": "1d99afdba9aa995a4fcd1cafeb506721ad5d300e",
+        "sha256": "4ce1cc7236054f3847d3bf86aaf30def5066fa21ed481b5457ea2ae740dc211b"
+      },
+      "state": "preparing",
+      "target_digest": "09df4c0b207e48b5dcf3e670fb958431c1efc7ee48ef5ab1ec9ecf7526d53cdc"
+    }
+  }
 }
